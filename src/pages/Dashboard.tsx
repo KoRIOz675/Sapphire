@@ -6,7 +6,7 @@ import PageHeader from "../components/PageHeader";
 import MiniCalendar from "../components/MiniCalendar";
 import { useDashboard } from "../hooks";
 import { fmtDay } from "../utils";
-import Badge, { statusTone } from "../components/Badge";
+import { ActionStatusBadge } from "../components/Badge";
 import { api } from "../api/tauri";
 
 export default function Dashboard() {
@@ -101,7 +101,7 @@ export default function Dashboard() {
                     {a.title}
                   </Link>
                   <div className="flex items-center gap-2">
-                    <Badge tone={statusTone(a.status)}>{a.status}</Badge>
+                    <ActionStatusBadge status={a.status} />
                     <span className="text-xs text-sapphire-400">
                       {fmtDay(a.scheduledDate)}
                     </span>
@@ -130,7 +130,7 @@ export default function Dashboard() {
                     {a.title}
                   </Link>
                   <div className="flex items-center gap-2">
-                    <Badge tone={statusTone(a.status)}>{a.status}</Badge>
+                    <ActionStatusBadge status={a.status} />
                     <span className="text-xs text-red-400">
                       {fmtDay(a.scheduledDate)}
                     </span>

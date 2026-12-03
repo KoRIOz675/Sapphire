@@ -9,6 +9,7 @@ import type {
   CompanyInput,
   CsvEntity,
   DashboardStats,
+  LanguageInfo,
   LinkedInImportSummary,
   Note,
   NoteEntityType,
@@ -114,4 +115,8 @@ export const api = {
   // Both take effect at the next launch.
   chooseDbFolder: () => invoke<string | null>("choose_db_folder"),
   resetDbPath: () => invoke<void>("reset_db_path"),
+
+  // ---- Language ----
+  getLanguage: () => invoke<LanguageInfo>("get_language"),
+  setLanguage: (code: string) => invoke<void>("set_language", { code }),
 };

@@ -15,7 +15,7 @@ import {
   useTags,
 } from "../hooks";
 import type { Company, CompanyInput } from "../types";
-import { COMPANY_SECTORS } from "../types";
+import { COMPANY_SECTORS, COMPANY_SIZES, companySizeKey, companySizeLabel, normalizeCompanySize } from "../types";
 import { api } from "../api/tauri";
 import { TagList } from "../components/TagInput";
 import { usePersistedTableState } from "../hooks/usePersistedTableState";
@@ -40,14 +40,15 @@ export default function CompanyList() {
     sortDir: "asc",
     filters: { size: "", priority: "", sector: "", tag: "" },
   });
-  const sizeFilter = state.filters.size ?? "";
+  // Older versions saved the translated label as the filter; map it to the stored value.
+  const sizeFilter = normalizeCompanySize(state.filters.size) ?? "";
   const priorityFilter = state.filters.priority ?? "";
   const sectorFilter = state.filters.sector ?? "";
   const tagFilter = state.filters.tag ?? "";
 
   const filtered = useMemo(() => {
     return companies.filter((c) => {
-      if (sizeFilter && c.size !== sizeFilter) return false;
+      if (sizeFilter && normalizeCompanySize(c.size) !== sizeFilter) return false;
       if (priorityFilter && String(c.priority ?? "") !== priorityFilter) return false;
       if (sectorFilter && c.sector !== sectorFilter) return false;
       if (tagFilter && !(companyTagIds[c.id] ?? []).includes(tagFilter)) return false;
@@ -83,8 +84,8 @@ export default function CompanyList() {
     {
       key: "size",
       header: t("company.size"),
-      accessor: (c) => c.size ?? "—",
-      sortValue: (c) => c.size ?? "",
+      accessor: (c) => companySizeLabel(c.size, t) ?? "—",
+      sortValue: (c) => companySizeLabel(c.size, t) ?? "",
     },
     {
       key: "priority",
@@ -184,16 +185,11 @@ export default function CompanyList() {
                 onChange={(e) => setFilter("size", e.target.value)}
               >
                 <option value="">
-                  {t("common.all")} {t("company.size")}
+                  {t("filters.all_sizes")}
                 </option>
-                {[
-                  t("company.sizes.micro"),
-                  t("company.sizes.pme"),
-                  t("company.sizes.eti"),
-                  t("company.sizes.ge"),
-                ].map((s) => (
+                {COMPANY_SIZES.map((s) => (
                   <option key={s} value={s}>
-                    {s}
+                    {t(companySizeKey(s))}
                   </option>
                 ))}
               </select>
@@ -203,7 +199,7 @@ export default function CompanyList() {
                 onChange={(e) => setFilter("priority", e.target.value)}
               >
                 <option value="">
-                  {t("common.all")} {t("company.priority")}
+                  {t("filters.all_priorities")}
                 </option>
                 {[1, 2, 3, 4, 5].map((n) => (
                   <option key={n} value={n}>
@@ -217,7 +213,7 @@ export default function CompanyList() {
                 onChange={(e) => setFilter("sector", e.target.value)}
               >
                 <option value="">
-                  {t("common.all")} {t("company.sector")}
+                  {t("filters.all_sectors")}
                 </option>
                 {COMPANY_SECTORS.map((s) => (
                   <option key={s} value={s}>
@@ -230,7 +226,7 @@ export default function CompanyList() {
                 value={tagFilter}
                 onChange={(e) => setFilter("tag", e.target.value)}
               >
-                <option value="">{t("common.all")} {t("tag.plural")}</option>
+                <option value="">{t("filters.all_tags")}</option>
                 {allTags.map((tag) => (
                   <option key={tag.id} value={tag.id}>
                     {tag.name}

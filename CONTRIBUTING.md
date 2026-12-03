@@ -92,7 +92,7 @@ Sapphire/
 │   ├── hooks.ts          # TanStack Query hooks over the API client
 │   ├── hooks/            # Other React hooks
 │   ├── pages/            # App pages
-│   ├── locales/          # UI text (en.json)
+│   ├── locales/          # UI text, one file per language (en.json is the reference)
 │   ├── i18n.ts           # i18next configuration
 │   ├── types.ts          # TS types shared with the backend
 │   ├── App.tsx           # Router
@@ -184,9 +184,20 @@ A feature that touches data usually involves the whole stack:
 
 ## UI text
 
-Sapphire's interface is English only. Text goes through [i18next](https://www.i18next.com/) all the same, so every string lives in `src/locales/en.json`: add new text there and use `t("...")` rather than writing it in a component.
+Sapphire is available in English and French; users pick the language from the dropdown above **Settings** in the sidebar. On first launch it follows the computer's language, falling back to English.
 
-If you'd rather not touch the code, open an issue titled "Translation: <language>" and attach the translated file; we'll wire it up.
+Every string lives in `src/locales/<code>.json`, one file per language, used through [i18next](https://www.i18next.com/) with `t("...")` rather than written in a component. Messages produced in Rust (errors, the startup window) come from the same files through `crate::i18n::tr` / `tr_args`. When you add or change text, update `src/locales/en.json` (the reference) and every other language file.
+
+### Adding a language
+
+No code change is needed: the app and the Rust side both pick up every file in `src/locales/`.
+
+1. Copy `src/locales/en.json` to `src/locales/<code>.json`, where `<code>` is the language's lowercase [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) code (`de`, `es`, `it`…).
+2. Set `meta.name` to the language's name in that language (`Deutsch`, `Español`). It is what the dropdown shows.
+3. Translate every value. Keep the keys, and keep each `{{placeholder}}` exactly as it is.
+4. Run `cargo test` in `src-tauri/`. It fails if a key is missing, extra, or has different placeholders than `en.json`.
+
+If you'd rather not touch the code, open an issue titled "Translation: <language>" and attach the translated file; we'll add it.
 
 ## Using AI tools
 
@@ -208,7 +219,7 @@ Agents working on this repo should follow [AGENTS.md](./AGENTS.md), which summar
 
 - [ ] The PR is focused on one change, and linked to an issue if there is one
 - [ ] The CI checks above pass locally
-- [ ] New or changed UI text is in `src/locales/en.json`, not hard-coded
+- [ ] New or changed UI text is in `src/locales/en.json` and every other language file, not hard-coded
 - [ ] Database changes include a migration, and existing databases keep working
 - [ ] Screenshots are included for UI changes
 - [ ] Docs and the README are updated if behaviour changed

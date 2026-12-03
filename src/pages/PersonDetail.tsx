@@ -8,7 +8,7 @@ import Modal from "../components/Modal";
 import ConfirmDialog from "../components/ConfirmDialog";
 import PersonForm from "../components/forms/PersonForm";
 import EmptyState from "../components/EmptyState";
-import Badge, { statusTone } from "../components/Badge";
+import { ActionStatusBadge } from "../components/Badge";
 import TagInput from "../components/TagInput";
 import AttachmentsSection from "../components/AttachmentsSection";
 import {
@@ -216,7 +216,7 @@ export default function PersonDetail() {
                     {a.title}
                   </Link>
                   <div className="flex items-center gap-2">
-                    <Badge tone={statusTone(a.status)}>{a.status}</Badge>
+                    <ActionStatusBadge status={a.status} />
                     <span className="text-xs text-slate-500">
                       {fmtDay(a.scheduledDate)}
                     </span>

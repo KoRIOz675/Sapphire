@@ -69,8 +69,9 @@ pub fn delete_entity(state: &AppState, entity_type: &str, id: &str) -> AppResult
         "action" => "actions",
         "project" => "projects",
         _ => {
-            return Err(AppError::Other(format!(
-                "unknown entity type {entity_type}"
+            return Err(AppError::Other(crate::i18n::tr_args(
+                "errors.unknown_entity_type",
+                &[("detail", entity_type)],
             )))
         }
     };
@@ -248,7 +249,7 @@ pub fn open_attachment(app: tauri::AppHandle, state: State<AppState>, id: String
         )?
     };
     let file = resolve_attachment_file(&state, &stored_path)?
-        .ok_or_else(|| AppError::Other("attachment file not found".into()))?;
+        .ok_or_else(|| AppError::Other(crate::i18n::tr("errors.attachment_not_found")))?;
 
     app.opener()
         .open_path(file.to_string_lossy(), None::<&str>)

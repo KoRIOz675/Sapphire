@@ -4,16 +4,16 @@ use serde::{Serialize, Serializer};
 /// `anyhow::Error` can be `?`-propagated from a Tauri command.
 #[derive(Debug, thiserror::Error)]
 pub enum AppError {
-    #[error("sqlite: {0}")]
+    #[error("{}", crate::i18n::tr_args("errors.database", &[("detail", &.0.to_string())]))]
     Sqlite(#[from] rusqlite::Error),
 
-    #[error("io: {0}")]
+    #[error("{}", crate::i18n::tr_args("errors.file", &[("detail", &.0.to_string())]))]
     Io(#[from] std::io::Error),
 
-    #[error("serde: {0}")]
+    #[error("{}", crate::i18n::tr_args("errors.data", &[("detail", &.0.to_string())]))]
     Serde(#[from] serde_json::Error),
 
-    #[error("csv: {0}")]
+    #[error("{}", crate::i18n::tr_args("errors.csv", &[("detail", &.0.to_string())]))]
     Csv(#[from] csv::Error),
 
     #[error("{0}")]

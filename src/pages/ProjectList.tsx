@@ -138,7 +138,7 @@ export default function ProjectList() {
               onChange={(e) => setFilter("status", e.target.value)}
             >
               <option value="">
-                {t("common.all")} {t("project.status")}
+                {t("filters.all_statuses")}
               </option>
               {PROJECT_STATUSES.map((s) => (
                 <option key={s} value={s}>

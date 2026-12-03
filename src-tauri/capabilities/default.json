@@ -41,6 +41,8 @@
     "allow-get-custom-db-path",
     "allow-choose-db-folder",
     "allow-reset-db-path",
+    "allow-get-language",
+    "allow-set-language",
     "allow-import-linkedin-csv",
     "allow-list-tags",
     "allow-create-tag",

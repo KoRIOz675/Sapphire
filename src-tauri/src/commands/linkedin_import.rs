@@ -40,11 +40,16 @@ pub fn import_linkedin_csv(
     let Some(path) = crate::dialogs::open_file(&app, Some(("CSV", &["csv"]))) else {
         return Ok(None);
     };
-    let file = std::fs::File::open(&path).map_err(|e| AppError::Other(format!("open CSV: {e}")))?;
+    let file = std::fs::File::open(&path).map_err(|e| {
+        AppError::Other(crate::i18n::tr_args(
+            "errors.csv_open",
+            &[("detail", &e.to_string())],
+        ))
+    })?;
     let mut conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     import_linkedin(&mut conn, file).map(Some)
 }
 
@@ -63,12 +68,13 @@ pub fn import_linkedin(
     let headers = loop {
         let record = records
             .next()
-            .ok_or_else(|| {
-                AppError::Other(
-                    "No LinkedIn header row found (expected a \"First Name\" column).".into(),
-                )
-            })?
-            .map_err(|e| AppError::Other(format!("CSV record: {e}")))?;
+            .ok_or_else(|| AppError::Other(crate::i18n::tr("errors.linkedin_no_header")))?
+            .map_err(|e| {
+                AppError::Other(crate::i18n::tr_args(
+                    "errors.csv_record",
+                    &[("detail", &e.to_string())],
+                ))
+            })?;
         let is_header = record.iter().any(|f| {
             let f = f.trim().trim_start_matches('\u{feff}');
             f == "First Name" || f == "Prénom"
@@ -119,7 +125,12 @@ pub fn import_linkedin(
     let tx = conn.transaction()?;
 
     for result in records {
-        let record = result.map_err(|e| AppError::Other(format!("CSV record: {e}")))?;
+        let record = result.map_err(|e| {
+            AppError::Other(crate::i18n::tr_args(
+                "errors.csv_record",
+                &[("detail", &e.to_string())],
+            ))
+        })?;
         summary.total += 1;
 
         let get = |idx: usize| record.get(idx).unwrap_or("").trim().to_string();

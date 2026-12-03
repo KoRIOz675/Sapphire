@@ -90,7 +90,7 @@ pub fn list_companies(state: State<'_, AppState>) -> AppResult<Vec<Company>> {
     let conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     load_all_companies(&conn)
 }
 
@@ -99,7 +99,7 @@ pub fn get_company(state: State<'_, AppState>, id: String) -> AppResult<Option<C
     let conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     load_company(&conn, &id)
 }
 
@@ -130,7 +130,7 @@ pub fn insert_company(conn: &mut Connection, input: CompanyInput) -> AppResult<C
     write_projects(&tx, &id, &input.project_ids)?;
     tx.commit()?;
 
-    load_company(conn, &id)?.ok_or_else(|| AppError::Other("insert failed".into()))
+    load_company(conn, &id)?.ok_or_else(|| AppError::Other(crate::i18n::tr("errors.insert_failed")))
 }
 
 #[tauri::command(async)]
@@ -138,7 +138,7 @@ pub fn create_company(state: State<'_, AppState>, input: CompanyInput) -> AppRes
     let mut conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     insert_company(&mut conn, input)
 }
 
@@ -151,13 +151,13 @@ pub fn update_company(
     let mut conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
 
     if let Some(parent) = &input.parent_company_id {
         if parent == &id {
-            return Err(AppError::Other(
-                "A company can't be its own parent company.".into(),
-            ));
+            return Err(AppError::Other(crate::i18n::tr(
+                "errors.company_own_parent",
+            )));
         }
     }
 
@@ -193,7 +193,7 @@ pub fn update_company(
     tx.commit()?;
 
     load_company(&conn, &id)?
-        .ok_or_else(|| AppError::Other("company not found after update".into()))
+        .ok_or_else(|| AppError::Other(crate::i18n::tr("errors.not_found_after_update")))
 }
 
 #[tauri::command(async)]

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { Company, CompanyInput } from "../../types";
-import { COMPANY_SECTORS } from "../../types";
+import { COMPANY_SECTORS, COMPANY_SIZES, companySizeKey, normalizeCompanySize } from "../../types";
 import { useCompanies, useProjects } from "../../hooks";
 
 interface Props {
@@ -40,7 +40,7 @@ export default function CompanyForm({
           name: initial.name,
           website: initial.website ?? "",
           sector: initial.sector ?? "",
-          size: initial.size ?? "",
+          size: normalizeCompanySize(initial.size) ?? initial.size ?? "",
           numberOfEmployees: initial.numberOfEmployees ?? null,
           description: initial.description ?? "",
           priority: initial.priority ?? null,
@@ -74,13 +74,6 @@ export default function CompanyForm({
       description: form.description || null,
     });
   }
-
-  const sizes = [
-    t("company.sizes.micro"),
-    t("company.sizes.pme"),
-    t("company.sizes.eti"),
-    t("company.sizes.ge"),
-  ];
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -130,9 +123,9 @@ export default function CompanyForm({
             onChange={(e) => up("size", e.target.value)}
           >
             <option value="">—</option>
-            {sizes.map((s) => (
+            {COMPANY_SIZES.map((s) => (
               <option key={s} value={s}>
-                {s}
+                {t(companySizeKey(s))}
               </option>
             ))}
           </select>

@@ -5,8 +5,8 @@ import { ChevronLeft, ChevronRight, Calendar, LayoutGrid } from "lucide-react";
 import clsx from "clsx";
 
 import PageHeader from "../components/PageHeader";
-import { statusTone } from "../components/Badge";
-import { actionDayKey, addMonths, dayKey } from "../dates";
+import { statusKey, statusTone } from "../components/Badge";
+import { actionDayKey, addMonths, dayKey, WEEKDAY_KEYS } from "../dates";
 import { useActions } from "../hooks";
 import { useTodayKey } from "../hooks/useTodayKey";
 import type { Action } from "../types";
@@ -111,7 +111,6 @@ function DayCell({
 
 // ── Month view ────────────────────────────────────────────────────────────────
 
-const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 function MonthView({
   anchor,
@@ -122,6 +121,7 @@ function MonthView({
   byDate: Map<string, Action[]>;
   today: string;
 }) {
+  const { t } = useTranslation();
 
   // Build 6-week grid starting from Monday before first of month
   const first = startOfMonth(anchor);
@@ -132,9 +132,9 @@ function MonthView({
   return (
     <div>
       <div className="mb-1 grid grid-cols-7 gap-1">
-        {DAY_NAMES.map((d) => (
-          <div key={d} className="text-center text-xs font-medium text-slate-400 py-1">
-            {d}
+        {WEEKDAY_KEYS.map((k) => (
+          <div key={k} className="text-center text-xs font-medium text-slate-400 py-1">
+            {t(`calendar.weekdays.${k}`)}
           </div>
         ))}
       </div>
@@ -168,6 +168,7 @@ function WeekView({
   byDate: Map<string, Action[]>;
   today: string;
 }) {
+  const { t } = useTranslation();
 
   const monday = startOfWeek(anchor);
   const cells: Date[] = [];
@@ -176,9 +177,9 @@ function WeekView({
   return (
     <div>
       <div className="mb-1 grid grid-cols-7 gap-2">
-        {DAY_NAMES.map((d, i) => (
-          <div key={d} className="text-center text-xs font-medium text-slate-400 py-1">
-            {d}
+        {WEEKDAY_KEYS.map((k, i) => (
+          <div key={k} className="text-center text-xs font-medium text-slate-400 py-1">
+            {t(`calendar.weekdays.${k}`)}
             <span className="ml-1 text-slate-300">
               {cells[i].getDate()}
             </span>
@@ -306,7 +307,6 @@ export default function CalendarView() {
       {/* Legend */}
       <div className="mt-4 flex flex-wrap gap-3 text-xs text-slate-500">
         {(["to do", "in progress", "done"] as const).map((s) => {
-          const key = s === "to do" ? "todo" : s.replace(" ", "_");
           const dotClass: Record<string, string> = {
             amber: "bg-amber-400",
             blue: "bg-blue-400",
@@ -318,7 +318,7 @@ export default function CalendarView() {
           return (
             <span key={s} className="flex items-center gap-1">
               <span className={`inline-block h-2 w-2 rounded-full ${dotClass[statusTone(s)]}`} />
-              {t(`action.statuses.${key}`)}
+              {t(statusKey(s))}
             </span>
           );
         })}

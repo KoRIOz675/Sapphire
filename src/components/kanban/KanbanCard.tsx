@@ -5,7 +5,7 @@ import { Pencil, Trash2, GripVertical } from "lucide-react";
 import clsx from "clsx";
 
 import type { Action, Person } from "../../types";
-import Badge, { statusTone } from "../Badge";
+import { ActionStatusBadge } from "../Badge";
 import { fmtDay, fullName } from "../../utils";
 
 interface Props {
@@ -61,7 +61,7 @@ export default function KanbanCard({ action: a, personById, onEdit, onDelete, ov
       {/* meta */}
       <div className="mt-2 ml-6 space-y-1">
         <div className="flex items-center gap-2">
-          <Badge tone={statusTone(a.status)}>{a.status}</Badge>
+          <ActionStatusBadge status={a.status} />
           <span className="text-xs text-slate-400">{fmtDay(a.scheduledDate)}</span>
         </div>
         {names.length > 0 && (

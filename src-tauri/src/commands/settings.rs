@@ -5,7 +5,7 @@ use crate::backup;
 use crate::error::{AppError, AppResult};
 use crate::AppState;
 
-use crate::startup::DB_CONFIG_FILE;
+use crate::startup::{read_config, update_config};
 
 pub fn read_setting(conn: &rusqlite::Connection, key: &str) -> AppResult<Option<String>> {
     let mut stmt = conn.prepare("SELECT value FROM settings WHERE key = ?1")?;
@@ -28,7 +28,7 @@ pub fn get_setting(state: State<'_, AppState>, key: String) -> AppResult<Option<
     let conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     read_setting(&conn, &key)
 }
 
@@ -37,7 +37,7 @@ pub fn set_setting(state: State<'_, AppState>, key: String, value: String) -> Ap
     let conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     write_setting(&conn, &key, &value)
 }
 
@@ -65,15 +65,7 @@ pub fn restore_from_backup(state: State<'_, AppState>, path: String) -> AppResul
 /// Returns the custom DB path stored in db_config.json, or None if using the default.
 #[tauri::command(async)]
 pub fn get_custom_db_path(state: State<'_, AppState>) -> AppResult<Option<String>> {
-    let config_file = state.config_dir.join(DB_CONFIG_FILE);
-    if !config_file.exists() {
-        return Ok(None);
-    }
-    let content = std::fs::read_to_string(&config_file)
-        .map_err(|e| AppError::Other(format!("read db_config: {e}")))?;
-    let val: serde_json::Value = serde_json::from_str(&content)
-        .map_err(|e| AppError::Other(format!("parse db_config: {e}")))?;
-    Ok(val
+    Ok(read_config(&state.config_dir)
         .get("custom_db_path")
         .and_then(|v| v.as_str())
         .filter(|s| !s.is_empty())
@@ -113,33 +105,38 @@ fn set_db_path(state: &AppState, path: &str) -> AppResult<()> {
         let new_pb = std::path::PathBuf::from(path);
         if new_pb != state.db_path {
             if new_pb.exists() {
-                return Err(AppError::Other(format!(
-                    "a database already exists at {}",
-                    new_pb.display()
+                return Err(AppError::Other(crate::i18n::tr_args(
+                    "errors.db_already_exists",
+                    &[("path", &new_pb.display().to_string())],
                 )));
             }
             // Ensure the destination directory exists.
             if let Some(parent) = new_pb.parent() {
-                std::fs::create_dir_all(parent)
-                    .map_err(|e| AppError::Other(format!("create destination dir: {e}")))?;
+                std::fs::create_dir_all(parent).map_err(|e| {
+                    AppError::Other(crate::i18n::tr_args(
+                        "errors.create_dir",
+                        &[("detail", &e.to_string())],
+                    ))
+                })?;
             }
             // Flush WAL so the copy is complete.
             crate::db::lock_db(state)?.execute_batch("PRAGMA wal_checkpoint(FULL);")?;
-            std::fs::copy(&state.db_path, &new_pb)
-                .map_err(|e| AppError::Other(format!("copy database file: {e}")))?;
+            std::fs::copy(&state.db_path, &new_pb).map_err(|e| {
+                AppError::Other(crate::i18n::tr_args(
+                    "errors.copy_database",
+                    &[("detail", &e.to_string())],
+                ))
+            })?;
             copy_attachments(state, &new_pb)?;
         }
     }
 
-    let config_file = state.config_dir.join(DB_CONFIG_FILE);
-    let val = serde_json::json!({ "custom_db_path": path });
-    std::fs::write(
-        &config_file,
-        serde_json::to_string_pretty(&val)
-            .map_err(|e| AppError::Other(format!("serialize db_config: {e}")))?,
-    )
-    .map_err(|e| AppError::Other(format!("write db_config: {e}")))?;
-    Ok(())
+    update_config(&state.config_dir, "custom_db_path", serde_json::json!(path)).map_err(|e| {
+        AppError::Other(crate::i18n::tr_args(
+            "errors.config_write",
+            &[("detail", &e.to_string())],
+        ))
+    })
 }
 
 /// Attachments live next to the database, so they move with it. Files already
@@ -158,8 +155,12 @@ fn copy_attachments(state: &AppState, new_db: &std::path::Path) -> AppResult<()>
     for entry in entries.filter_map(Result::ok) {
         let target = to.join(entry.file_name());
         if entry.file_type().is_ok_and(|t| t.is_file()) && !target.exists() {
-            std::fs::copy(entry.path(), target)
-                .map_err(|e| AppError::Other(format!("copy attachment: {e}")))?;
+            std::fs::copy(entry.path(), target).map_err(|e| {
+                AppError::Other(crate::i18n::tr_args(
+                    "errors.copy_attachment",
+                    &[("detail", &e.to_string())],
+                ))
+            })?;
         }
     }
     Ok(())
@@ -212,5 +213,24 @@ mod tests {
         assert!(new_db.exists());
         assert!(target.path().join("attachments").join("abc.pdf").exists());
         assert!(crate::startup::resolve_db_path(dir.path()).is_custom);
+    }
+
+    #[test]
+    fn moving_or_resetting_the_database_keeps_the_language() {
+        let dir = tempfile::tempdir().unwrap();
+        let state = state_in(dir.path());
+        std::fs::write(
+            dir.path().join(crate::startup::DB_CONFIG_FILE),
+            r#"{"language": "en"}"#,
+        )
+        .unwrap();
+        let target = tempfile::tempdir().unwrap();
+        let new_db = target.path().join("sapphire.db");
+
+        set_db_path(&state, new_db.to_str().unwrap()).unwrap();
+        assert_eq!(crate::startup::read_config(dir.path())["language"], "en");
+
+        set_db_path(&state, "").unwrap();
+        assert_eq!(crate::startup::read_config(dir.path())["language"], "en");
     }
 }

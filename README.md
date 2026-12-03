@@ -41,7 +41,7 @@ Keeping up with your professional network means juggling spreadsheets, sticky no
 - **Global search:** `Ctrl+K` / `Cmd+K` across everything
 - **Notes and attachments:** rich-text notes and local file attachments
 - **Data portability:** JSON export/import, CSV import/export, automatic backups
-- **Language:** English
+- **Languages:** English, French
 
 ## Download
 

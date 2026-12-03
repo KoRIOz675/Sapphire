@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
 
-import { actionDayKey, dayKey, weekdayAbbr } from "../dates";
+import { actionDayKey, dayKey, weekdayKey } from "../dates";
 import { useActions } from "../hooks";
 import { useTodayKey } from "../hooks/useTodayKey";
 import type { Action } from "../types";
@@ -60,7 +60,7 @@ export default function MiniCalendar() {
             >
               <div className="mb-1 flex items-center gap-1">
                 <span className="text-xs font-medium text-sapphire-400">
-                  {weekdayAbbr(day)}
+                  {t(`calendar.weekdays.${weekdayKey(day)}`)}
                 </span>
                 <span
                   className={clsx(

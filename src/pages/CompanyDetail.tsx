@@ -8,7 +8,7 @@ import Modal from "../components/Modal";
 import ConfirmDialog from "../components/ConfirmDialog";
 import CompanyForm from "../components/forms/CompanyForm";
 import EmptyState from "../components/EmptyState";
-import Badge, { statusTone } from "../components/Badge";
+import { ActionStatusBadge } from "../components/Badge";
 import TagInput from "../components/TagInput";
 import AttachmentsSection from "../components/AttachmentsSection";
 import {
@@ -24,6 +24,7 @@ import {
 } from "../hooks";
 import { fmtDate, fmtDay, fullName } from "../utils";
 import { safeHttpUrl } from "../url";
+import { companySizeLabel } from "../types";
 
 export default function CompanyDetail() {
   const { t } = useTranslation();
@@ -80,7 +81,7 @@ export default function CompanyDetail() {
     <>
       <PageHeader
         title={company.name}
-        subtitle={[sectorLabel, company.size].filter(Boolean).join(" · ")}
+        subtitle={[sectorLabel, companySizeLabel(company.size, t)].filter(Boolean).join(" · ")}
         actions={
           <>
             <button className="btn-secondary" onClick={() => nav(-1)}>
@@ -105,7 +106,7 @@ export default function CompanyDetail() {
             {t("company.singular")}
           </h3>
           <Field label={t("company.sector")} value={sectorLabel} />
-          <Field label={t("company.size")} value={company.size} />
+          <Field label={t("company.size")} value={companySizeLabel(company.size, t)} />
           <Field
             label={t("company.number_of_employees")}
             value={company.numberOfEmployees?.toString()}
@@ -260,7 +261,7 @@ export default function CompanyDetail() {
                     {a.title}
                   </Link>
                   <div className="flex items-center gap-2">
-                    <Badge tone={statusTone(a.status)}>{a.status}</Badge>
+                    <ActionStatusBadge status={a.status} />
                     <span className="text-xs text-slate-500">
                       {fmtDay(a.scheduledDate)}
                     </span>

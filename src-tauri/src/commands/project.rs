@@ -66,7 +66,7 @@ pub fn list_projects(state: State<'_, AppState>) -> AppResult<Vec<Project>> {
     let conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     load_all_projects(&conn)
 }
 
@@ -75,7 +75,7 @@ pub fn get_project(state: State<'_, AppState>, id: String) -> AppResult<Option<P
     let conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     load_project(&conn, &id)
 }
 
@@ -92,7 +92,7 @@ pub fn insert_project(conn: &mut Connection, input: ProjectInput) -> AppResult<P
     write_companies(&tx, &id, &input.company_ids)?;
     tx.commit()?;
 
-    load_project(conn, &id)?.ok_or_else(|| AppError::Other("insert failed".into()))
+    load_project(conn, &id)?.ok_or_else(|| AppError::Other(crate::i18n::tr("errors.insert_failed")))
 }
 
 #[tauri::command(async)]
@@ -100,7 +100,7 @@ pub fn create_project(state: State<'_, AppState>, input: ProjectInput) -> AppRes
     let mut conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     insert_project(&mut conn, input)
 }
 
@@ -113,7 +113,7 @@ pub fn update_project(
     let mut conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     let tx = conn.transaction()?;
     let now = now_iso();
 
@@ -125,7 +125,7 @@ pub fn update_project(
     tx.commit()?;
 
     load_project(&conn, &id)?
-        .ok_or_else(|| AppError::Other("project not found after update".into()))
+        .ok_or_else(|| AppError::Other(crate::i18n::tr("errors.not_found_after_update")))
 }
 
 #[tauri::command(async)]

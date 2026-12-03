@@ -190,7 +190,7 @@ export default function PeopleList() {
                 onChange={(e) => setFilter("circle", e.target.value)}
               >
                 <option value="">
-                  {t("common.all")} {t("person.circle_of_relation")}
+                  {t("filters.all_circles")}
                 </option>
                 {[1, 2, 3, 4].map((n) => (
                   <option key={n} value={n}>
@@ -203,7 +203,7 @@ export default function PeopleList() {
                 value={tagFilter}
                 onChange={(e) => setFilter("tag", e.target.value)}
               >
-                <option value="">{t("common.all")} {t("tag.plural")}</option>
+                <option value="">{t("filters.all_tags")}</option>
                 {allTags.map((tag) => (
                   <option key={tag.id} value={tag.id}>
                     {tag.name}

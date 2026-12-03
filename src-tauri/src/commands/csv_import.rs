@@ -93,8 +93,12 @@ pub fn import_companies_csv(
     state: State<'_, AppState>,
     csv_path: String,
 ) -> AppResult<ImportSummary> {
-    let file = std::fs::File::open(&csv_path)
-        .map_err(|e| AppError::Other(format!("Cannot open CSV: {e}")))?;
+    let file = std::fs::File::open(&csv_path).map_err(|e| {
+        AppError::Other(crate::i18n::tr_args(
+            "errors.csv_open",
+            &[("detail", &e.to_string())],
+        ))
+    })?;
     let mut conn = lock_db(&state)?;
     import_companies(&mut conn, file)
 }
@@ -179,8 +183,12 @@ pub fn import_persons_csv(
     state: State<'_, AppState>,
     csv_path: String,
 ) -> AppResult<ImportSummary> {
-    let file = std::fs::File::open(&csv_path)
-        .map_err(|e| AppError::Other(format!("Cannot open CSV: {e}")))?;
+    let file = std::fs::File::open(&csv_path).map_err(|e| {
+        AppError::Other(crate::i18n::tr_args(
+            "errors.csv_open",
+            &[("detail", &e.to_string())],
+        ))
+    })?;
     let mut conn = lock_db(&state)?;
     import_persons(&mut conn, file)
 }
@@ -282,8 +290,12 @@ pub fn import_actions_csv(
     state: State<'_, AppState>,
     csv_path: String,
 ) -> AppResult<ImportSummary> {
-    let file = std::fs::File::open(&csv_path)
-        .map_err(|e| AppError::Other(format!("Cannot open CSV: {e}")))?;
+    let file = std::fs::File::open(&csv_path).map_err(|e| {
+        AppError::Other(crate::i18n::tr_args(
+            "errors.csv_open",
+            &[("detail", &e.to_string())],
+        ))
+    })?;
     let mut conn = lock_db(&state)?;
     import_actions(&mut conn, file)
 }
@@ -418,8 +430,12 @@ pub fn import_projects_csv(
     state: State<'_, AppState>,
     csv_path: String,
 ) -> AppResult<ImportSummary> {
-    let file = std::fs::File::open(&csv_path)
-        .map_err(|e| AppError::Other(format!("Cannot open CSV: {e}")))?;
+    let file = std::fs::File::open(&csv_path).map_err(|e| {
+        AppError::Other(crate::i18n::tr_args(
+            "errors.csv_open",
+            &[("detail", &e.to_string())],
+        ))
+    })?;
     let mut conn = lock_db(&state)?;
     import_projects(&mut conn, file)
 }

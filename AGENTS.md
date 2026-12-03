@@ -10,7 +10,7 @@ Sapphire is a free, open-source (Apache-2.0), **local-first networking CRM** for
 
 - **No account, no server, no telemetry.** The app's only network request is an opt-in, read-only update check against the public GitHub Releases API (`src/api/updates.ts`). It is off by default.
 - **Platforms:** Windows and Linux. macOS isn't supported yet.
-- **Interface language:** English only, but every string still goes through i18next.
+- **Interface language:** English and French, chosen from the sidebar dropdown (first launch follows the system language, else English). Every string is in `src/locales/<code>.json`; adding a file adds a language.
 - **App identifier:** `io.github.korioz675.Sapphire` (case-sensitive; it was `fr.nbiproject.sapphire` up to 1.0.1, with no data migration). Dev and release builds store data in `~/.config/io.github.korioz675.Sapphire/` (Linux) or `%APPDATA%\io.github.korioz675.Sapphire\` (Windows).
 
 ## Tech stack
@@ -34,7 +34,7 @@ Sapphire/
 │   ├── context/                # React contexts (keyboard shortcuts)
 │   ├── components/             # Reusable components, forms/, kanban/
 │   ├── pages/                  # One file per route (see App.tsx)
-│   ├── locales/en.json         # Every UI string
+│   ├── locales/*.json          # Every UI and Rust message string, one file per language
 │   ├── types.ts                # TS types mirroring the Rust models (camelCase)
 │   ├── i18n.ts, dates.ts, url.ts, utils.ts
 │   ├── App.tsx                 # Routes
@@ -88,7 +88,7 @@ A feature that touches data usually involves all of these steps:
    - `"allow-<command-name>"` (snake_case turned into kebab-case) in `src-tauri/capabilities/default.json`
 5. **Types:** mirror the change in `src/types.ts`.
 6. **API client:** expose it in `src/api/tauri.ts`, then add a hook in `src/hooks.ts` if pages need it (invalidate the affected query keys in mutations).
-7. **UI:** use it from a page or component, with strings in `src/locales/en.json`.
+7. **UI:** use it from a page or component, with strings in `src/locales/en.json` and every other language file.
 8. **Tests:** add Rust unit tests for the logic, using `test_util::memory_db()` for a migrated in-memory database.
 
 ## Checks
@@ -138,7 +138,7 @@ If a task seems to need one of these, stop and ask.
 
 - **Rust:** `cargo fmt`, zero Clippy warnings. Return `AppResult<T>` from commands and propagate with `?`. Don't `unwrap()`/`expect()` on user data or I/O in command paths. Use `db::new_uuid()` and `db::now_iso()` for ids and timestamps.
 - **TypeScript:** strict typing. Don't use `any` unless a comment justifies it. Keep `src/types.ts` in sync with `models.rs`.
-- **UI text:** every user-facing string goes in `src/locales/en.json` and is used through `t("...")`. No hard-coded strings in components.
+- **UI text:** every user-facing string goes in `src/locales/en.json` and every other language file, and is used through `t("...")`. No hard-coded strings in components. Messages from Rust (errors, native dialogs) go through `crate::i18n::tr` / `tr_args` with keys from the same files; pass OS or library details as `{{detail}}`. `cargo test` checks that every language file has the same keys and placeholders as `en.json`.
 - **Data access in React:** go through the hooks in `src/hooks.ts` (TanStack Query), not raw `invoke()` calls in components.
 - **Scope:** keep changes focused on the task. Don't reformat or refactor unrelated code. Update the README, CONTRIBUTING.md or the in-app Guide (`src/pages/Guide.tsx` + `en.json`) when behaviour changes.
 
