@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Sapphire",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "identifier": "io.github.korioz675.Sapphire",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -32,6 +32,7 @@
   "bundle": {
     "active": true,
     "publisher": "NBI Project",
+    "category": "Productivity",
     "targets": [
       "msi",
       "nsis",
