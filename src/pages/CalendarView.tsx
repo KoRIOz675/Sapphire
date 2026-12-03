@@ -6,8 +6,9 @@ import clsx from "clsx";
 
 import PageHeader from "../components/PageHeader";
 import { statusTone } from "../components/Badge";
-import { actionDayKey, dayKey } from "../dates";
+import { actionDayKey, addMonths, dayKey } from "../dates";
 import { useActions } from "../hooks";
+import { useTodayKey } from "../hooks/useTodayKey";
 import type { Action } from "../types";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -210,7 +211,7 @@ export default function CalendarView() {
   const { t } = useTranslation();
   const { data: actions = [], isLoading } = useActions();
 
-  const today = dayKey(new Date());
+  const today = useTodayKey();
   const [mode, setMode] = useState<ViewMode>("month");
   const [anchor, setAnchor] = useState(new Date());
 
@@ -226,13 +227,7 @@ export default function CalendarView() {
   }, [actions]);
 
   function navigate(dir: -1 | 1) {
-    const next = new Date(anchor);
-    if (mode === "month") {
-      next.setMonth(next.getMonth() + dir);
-    } else {
-      next.setDate(next.getDate() + dir * 7);
-    }
-    setAnchor(next);
+    setAnchor(mode === "month" ? addMonths(anchor, dir) : addDays(anchor, dir * 7));
   }
 
   const title =

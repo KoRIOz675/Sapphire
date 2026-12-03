@@ -9,6 +9,28 @@ export function dayKey(d: Date): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
+const WEEKDAY_ABBR = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+/** Short weekday name ("Mon"…"Sun") of a Date's local calendar day. */
+export function weekdayAbbr(d: Date): string {
+  return WEEKDAY_ABBR[d.getDay()];
+}
+
+/** Milliseconds from `now` to the next local midnight (DST-aware: not always 24h a day). */
+export function msUntilNextDay(now: Date): number {
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  return next.getTime() - now.getTime();
+}
+
+/**
+ * First day of the month `n` months away from `d`. Starts from the 1st because
+ * `setMonth` on the 29th-31st overflows into the following month when the
+ * target month is shorter (31 Jan + 1 month = 3 Mar).
+ */
+export function addMonths(d: Date, n: number): Date {
+  return new Date(d.getFullYear(), d.getMonth() + n, 1);
+}
+
 /** Local calendar day an action is scheduled on. */
 export function actionDayKey(iso: string): string {
   // A bare date (older CSV imports) already is a calendar day; parsing it would
