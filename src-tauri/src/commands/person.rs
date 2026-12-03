@@ -93,7 +93,7 @@ pub fn list_persons(state: State<'_, AppState>) -> AppResult<Vec<Person>> {
     let conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     load_all_persons(&conn)
 }
 
@@ -102,7 +102,7 @@ pub fn get_person(state: State<'_, AppState>, id: String) -> AppResult<Option<Pe
     let conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     load_person(&conn, &id)
 }
 
@@ -141,7 +141,7 @@ pub fn insert_person(conn: &mut Connection, input: PersonInput) -> AppResult<Per
     write_secondary_sources(&tx, &id, &input.secondary_source_ids)?;
     tx.commit()?;
 
-    load_person(conn, &id)?.ok_or_else(|| AppError::Other("insert failed".into()))
+    load_person(conn, &id)?.ok_or_else(|| AppError::Other(crate::i18n::tr("errors.insert_failed")))
 }
 
 #[tauri::command(async)]
@@ -149,7 +149,7 @@ pub fn create_person(state: State<'_, AppState>, input: PersonInput) -> AppResul
     let mut conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     insert_person(&mut conn, input)
 }
 
@@ -162,7 +162,7 @@ pub fn update_person(
     let mut conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     let tx = conn.transaction()?;
     let now = now_iso();
     let other_emails_json = serde_json::to_string(&input.other_emails)?;
@@ -205,7 +205,8 @@ pub fn update_person(
     write_secondary_sources(&tx, &id, &input.secondary_source_ids)?;
     tx.commit()?;
 
-    load_person(&conn, &id)?.ok_or_else(|| AppError::Other("person not found after update".into()))
+    load_person(&conn, &id)?
+        .ok_or_else(|| AppError::Other(crate::i18n::tr("errors.not_found_after_update")))
 }
 
 #[tauri::command(async)]

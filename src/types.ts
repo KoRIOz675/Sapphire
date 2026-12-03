@@ -39,6 +39,42 @@ export interface PersonInput {
 
 export type CompanySize = "Micro-entreprise" | "PME" | "ETI" | "Grande entreprise";
 
+/** Stored values, in display order. Shown through `company.sizes.<key>`. */
+export const COMPANY_SIZES: CompanySize[] = ["Micro-entreprise", "PME", "ETI", "Grande entreprise"];
+
+const COMPANY_SIZE_KEYS: Record<CompanySize, string> = {
+  "Micro-entreprise": "micro",
+  PME: "pme",
+  ETI: "eti",
+  "Grande entreprise": "ge",
+};
+
+// The English form used to save its labels instead of the stored values.
+const LEGACY_COMPANY_SIZES: Record<string, CompanySize> = {
+  Micro: "Micro-entreprise",
+  SME: "PME",
+  "Mid-market": "ETI",
+  Enterprise: "Grande entreprise",
+};
+
+/** The stored value for a size, accepting the old English labels; null if unknown. */
+export function normalizeCompanySize(value?: string | null): CompanySize | null {
+  if (!value) return null;
+  if (value in COMPANY_SIZE_KEYS) return value as CompanySize;
+  return LEGACY_COMPANY_SIZES[value] ?? null;
+}
+
+/** Locale key for a stored size. */
+export function companySizeKey(size: CompanySize): string {
+  return `company.sizes.${COMPANY_SIZE_KEYS[size]}`;
+}
+
+/** A size in the current language; unknown values are shown as stored. */
+export function companySizeLabel(value: string | null | undefined, t: (key: string) => string): string | null {
+  const size = normalizeCompanySize(value);
+  return size ? t(companySizeKey(size)) : (value ?? null);
+}
+
 export const COMPANY_SECTORS = [
   "Agroalimentaire",
   "Association",
@@ -252,3 +288,10 @@ export interface SearchResult {
   subtitle?: string | null;
 }
 
+
+// ── Language ──────────────────────────────────────────────────────────────────
+
+export interface LanguageInfo {
+  current: string;
+  available: { code: string; name: string }[];
+}

@@ -25,7 +25,7 @@ pub fn resolve_backup_dir(state: &AppState) -> AppResult<PathBuf> {
     let parent = state
         .db_path
         .parent()
-        .ok_or_else(|| AppError::Other("db path has no parent directory".into()))?;
+        .ok_or_else(|| AppError::Other(crate::i18n::tr("errors.db_path_no_parent")))?;
     Ok(parent.join("backups"))
 }
 
@@ -163,12 +163,12 @@ pub fn is_readable_backup(path: &Path) -> bool {
 
 /// Only Sapphire backups, from the backup folder, that SQLite can read.
 fn validate_backup_file(state: &AppState, path: &Path) -> AppResult<PathBuf> {
-    let not_a_backup = || AppError::Other("not a Sapphire backup".into());
+    let not_a_backup = || AppError::Other(crate::i18n::tr("errors.not_a_backup"));
 
     let dir = resolve_backup_dir(state)?.canonicalize()?;
     let src = path
         .canonicalize()
-        .map_err(|_| AppError::Other("backup file not found".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.backup_not_found")))?;
     if src.parent() != Some(dir.as_path()) {
         return Err(not_a_backup());
     }

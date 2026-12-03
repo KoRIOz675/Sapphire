@@ -8,7 +8,7 @@ import Modal from "../components/Modal";
 import ConfirmDialog from "../components/ConfirmDialog";
 import ActionForm from "../components/forms/ActionForm";
 import EmptyState from "../components/EmptyState";
-import Badge, { statusTone } from "../components/Badge";
+import { ActionStatusBadge } from "../components/Badge";
 import MarkdownEditor, { MarkdownContent } from "../components/MarkdownEditor";
 import AttachmentsSection from "../components/AttachmentsSection";
 import { useAction, useActionMutations, useCurrentUser, usePersons } from "../hooks";
@@ -95,7 +95,7 @@ export default function ActionDetail() {
           </h3>
           <Field
             label={t("action.status")}
-            value={<Badge tone={statusTone(action.status)}>{action.status}</Badge>}
+            value={<ActionStatusBadge status={action.status} />}
           />
           <Field label={t("action.discussion_type")} value={discussionLabel} />
           <Field

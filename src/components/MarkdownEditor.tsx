@@ -1,4 +1,5 @@
 import DOMPurify from "dompurify";
+import { useTranslation } from "react-i18next";
 import { useEditor, EditorContent, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Underline from "@tiptap/extension-underline";
@@ -63,9 +64,10 @@ function Divider() {
 }
 
 function Toolbar({ editor }: { editor: Editor }) {
+  const { t } = useTranslation();
   function setLink() {
     const prev = editor.getAttributes("link").href as string | undefined;
-    const url = window.prompt("URL", prev ?? "https://");
+    const url = window.prompt(t("editor.link_prompt"), prev ?? "https://");
     if (url === null) return;
     if (url === "") { editor.chain().focus().unsetLink().run(); return; }
     editor.chain().focus().setLink({ href: url, target: "_blank" }).run();
@@ -77,55 +79,55 @@ function Toolbar({ editor }: { editor: Editor }) {
 
   return (
     <div className="flex flex-wrap items-center gap-0.5 border-b border-slate-200 bg-slate-50 px-2 py-1.5 rounded-t-md">
-      <ToolBtn title="Heading 1" active={editor.isActive("heading", { level: 1 })} onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}>
+      <ToolBtn title={t("editor.heading1")} active={editor.isActive("heading", { level: 1 })} onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}>
         <Heading1 className="h-4 w-4" />
       </ToolBtn>
-      <ToolBtn title="Heading 2" active={editor.isActive("heading", { level: 2 })} onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}>
+      <ToolBtn title={t("editor.heading2")} active={editor.isActive("heading", { level: 2 })} onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}>
         <Heading2 className="h-4 w-4" />
       </ToolBtn>
       <Divider />
-      <ToolBtn title="Bold" active={editor.isActive("bold")} onClick={() => editor.chain().focus().toggleBold().run()}>
+      <ToolBtn title={t("editor.bold")} active={editor.isActive("bold")} onClick={() => editor.chain().focus().toggleBold().run()}>
         <Bold className="h-4 w-4" />
       </ToolBtn>
-      <ToolBtn title="Italic" active={editor.isActive("italic")} onClick={() => editor.chain().focus().toggleItalic().run()}>
+      <ToolBtn title={t("editor.italic")} active={editor.isActive("italic")} onClick={() => editor.chain().focus().toggleItalic().run()}>
         <Italic className="h-4 w-4" />
       </ToolBtn>
-      <ToolBtn title="Underline" active={editor.isActive("underline")} onClick={() => editor.chain().focus().toggleUnderline().run()}>
+      <ToolBtn title={t("editor.underline")} active={editor.isActive("underline")} onClick={() => editor.chain().focus().toggleUnderline().run()}>
         <UnderlineIcon className="h-4 w-4" />
       </ToolBtn>
-      <ToolBtn title="Strikethrough" active={editor.isActive("strike")} onClick={() => editor.chain().focus().toggleStrike().run()}>
+      <ToolBtn title={t("editor.strikethrough")} active={editor.isActive("strike")} onClick={() => editor.chain().focus().toggleStrike().run()}>
         <Strikethrough className="h-4 w-4" />
       </ToolBtn>
       <Divider />
-      <ToolBtn title="Link" active={editor.isActive("link")} onClick={setLink}>
+      <ToolBtn title={t("editor.link")} active={editor.isActive("link")} onClick={setLink}>
         <LinkIcon className="h-4 w-4" />
       </ToolBtn>
       <Divider />
-      <ToolBtn title="Bulleted list" active={editor.isActive("bulletList")} onClick={() => editor.chain().focus().toggleBulletList().run()}>
+      <ToolBtn title={t("editor.bullet_list")} active={editor.isActive("bulletList")} onClick={() => editor.chain().focus().toggleBulletList().run()}>
         <List className="h-4 w-4" />
       </ToolBtn>
-      <ToolBtn title="Numbered list" active={editor.isActive("orderedList")} onClick={() => editor.chain().focus().toggleOrderedList().run()}>
+      <ToolBtn title={t("editor.numbered_list")} active={editor.isActive("orderedList")} onClick={() => editor.chain().focus().toggleOrderedList().run()}>
         <ListOrdered className="h-4 w-4" />
       </ToolBtn>
       <Divider />
-      <ToolBtn title="Align left" active={editor.isActive({ textAlign: "left" })} onClick={() => editor.chain().focus().setTextAlign("left").run()}>
+      <ToolBtn title={t("editor.align_left")} active={editor.isActive({ textAlign: "left" })} onClick={() => editor.chain().focus().setTextAlign("left").run()}>
         <AlignLeft className="h-4 w-4" />
       </ToolBtn>
-      <ToolBtn title="Center" active={editor.isActive({ textAlign: "center" })} onClick={() => editor.chain().focus().setTextAlign("center").run()}>
+      <ToolBtn title={t("editor.center")} active={editor.isActive({ textAlign: "center" })} onClick={() => editor.chain().focus().setTextAlign("center").run()}>
         <AlignCenter className="h-4 w-4" />
       </ToolBtn>
-      <ToolBtn title="Align right" active={editor.isActive({ textAlign: "right" })} onClick={() => editor.chain().focus().setTextAlign("right").run()}>
+      <ToolBtn title={t("editor.align_right")} active={editor.isActive({ textAlign: "right" })} onClick={() => editor.chain().focus().setTextAlign("right").run()}>
         <AlignRight className="h-4 w-4" />
       </ToolBtn>
       <Divider />
-      <ToolBtn title="Table" onClick={insertTable}>
+      <ToolBtn title={t("editor.table")} onClick={insertTable}>
         <TableIcon className="h-4 w-4" />
       </ToolBtn>
-      <ToolBtn title="Divider" onClick={() => editor.chain().focus().setHorizontalRule().run()}>
+      <ToolBtn title={t("editor.divider")} onClick={() => editor.chain().focus().setHorizontalRule().run()}>
         <Minus className="h-4 w-4" />
       </ToolBtn>
       <Divider />
-      <label title="Text color" className="relative cursor-pointer rounded-sm p-1 hover:bg-slate-100">
+      <label title={t("editor.text_color")} className="relative cursor-pointer rounded-sm p-1 hover:bg-slate-100">
         <Palette className="h-4 w-4 text-slate-600" />
         <input
           type="color"
@@ -134,10 +136,10 @@ function Toolbar({ editor }: { editor: Editor }) {
         />
       </label>
       <Divider />
-      <ToolBtn title="Undo" disabled={!editor.can().undo()} onClick={() => editor.chain().focus().undo().run()}>
+      <ToolBtn title={t("editor.undo")} disabled={!editor.can().undo()} onClick={() => editor.chain().focus().undo().run()}>
         <Undo className="h-4 w-4" />
       </ToolBtn>
-      <ToolBtn title="Redo" disabled={!editor.can().redo()} onClick={() => editor.chain().focus().redo().run()}>
+      <ToolBtn title={t("editor.redo")} disabled={!editor.can().redo()} onClick={() => editor.chain().focus().redo().run()}>
         <Redo className="h-4 w-4" />
       </ToolBtn>
     </div>
@@ -155,10 +157,11 @@ interface Props {
 export default function MarkdownEditor({
   value,
   onChange,
-  placeholder = "Write here...",
+  placeholder,
   disabled = false,
   minHeight = "120px",
 }: Props) {
+  const { t } = useTranslation();
   const editor = useEditor({
     extensions: [
       // StarterKit 3 bundles Link and Underline; turn those off so the ones
@@ -173,7 +176,7 @@ export default function MarkdownEditor({
       TableRow,
       TableHeader,
       TableCell,
-      Placeholder.configure({ placeholder }),
+      Placeholder.configure({ placeholder: placeholder ?? t("editor.placeholder") }),
     ],
     content: value,
     editable: !disabled,

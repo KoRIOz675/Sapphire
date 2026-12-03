@@ -69,7 +69,7 @@ pub fn list_actions(state: State<'_, AppState>) -> AppResult<Vec<Action>> {
     let conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     load_all_actions(&conn)
 }
 
@@ -78,7 +78,7 @@ pub fn get_action(state: State<'_, AppState>, id: String) -> AppResult<Option<Ac
     let conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     load_action(&conn, &id)
 }
 
@@ -109,7 +109,7 @@ pub fn insert_action(conn: &mut Connection, input: ActionInput) -> AppResult<Act
     write_to_persons(&tx, &id, &input.to_person_ids)?;
     tx.commit()?;
 
-    load_action(conn, &id)?.ok_or_else(|| AppError::Other("insert failed".into()))
+    load_action(conn, &id)?.ok_or_else(|| AppError::Other(crate::i18n::tr("errors.insert_failed")))
 }
 
 #[tauri::command(async)]
@@ -117,7 +117,7 @@ pub fn create_action(state: State<'_, AppState>, input: ActionInput) -> AppResul
     let mut conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     insert_action(&mut conn, input)
 }
 
@@ -130,7 +130,7 @@ pub fn update_action(
     let mut conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     let tx = conn.transaction()?;
     let now = now_iso();
 
@@ -160,7 +160,8 @@ pub fn update_action(
     write_to_persons(&tx, &id, &input.to_person_ids)?;
     tx.commit()?;
 
-    load_action(&conn, &id)?.ok_or_else(|| AppError::Other("action not found after update".into()))
+    load_action(&conn, &id)?
+        .ok_or_else(|| AppError::Other(crate::i18n::tr("errors.not_found_after_update")))
 }
 
 #[tauri::command(async)]

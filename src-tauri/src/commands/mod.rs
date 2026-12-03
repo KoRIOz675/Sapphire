@@ -4,6 +4,7 @@ pub mod company;
 pub mod csv_import;
 pub mod dashboard;
 pub mod import_export;
+pub mod language;
 pub mod linkedin_import;
 pub mod notes;
 pub mod person;

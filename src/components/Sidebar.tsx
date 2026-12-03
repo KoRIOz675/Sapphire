@@ -14,6 +14,7 @@ import {
 import clsx from "clsx";
 
 import logoUrl from "../assets/logo.svg";
+import LanguageSelect from "./LanguageSelect";
 
 interface SidebarProps {
   searchSlot?: ReactNode;
@@ -63,6 +64,7 @@ export default function Sidebar({ searchSlot }: SidebarProps) {
       </nav>
 
       <div className="border-t border-slate-200 p-2 space-y-1">
+        <LanguageSelect />
         <NavLink
           to="/settings"
           className={({ isActive }) =>

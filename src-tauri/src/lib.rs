@@ -3,6 +3,7 @@ pub mod commands;
 pub mod db;
 pub mod dialogs;
 pub mod error;
+pub mod i18n;
 pub mod migrations;
 pub mod models;
 pub mod navigation;
@@ -37,6 +38,9 @@ pub fn run() {
                 .app_config_dir()
                 .expect("could not resolve app config dir");
             std::fs::create_dir_all(&config_dir)?;
+
+            // Before the database is opened, so the recovery window is translated.
+            i18n::init(&config_dir);
 
             // <app_config_dir>/sapphire.db, or the custom path from db_config.json.
             // On failure the user is asked how to recover instead of the setup
@@ -104,6 +108,9 @@ pub fn run() {
             commands::settings::get_custom_db_path,
             commands::settings::choose_db_folder,
             commands::settings::reset_db_path,
+            // Language
+            commands::language::get_language,
+            commands::language::set_language,
             // LinkedIn import
             commands::linkedin_import::import_linkedin_csv,
             // Tags

@@ -117,7 +117,7 @@ pub fn lock_db(state: &AppState) -> AppResult<MutexGuard<'_, Connection>> {
     state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))
 }
 
 /// `sql` selects (owner id, linked id) pairs; returns owner id -> linked ids.

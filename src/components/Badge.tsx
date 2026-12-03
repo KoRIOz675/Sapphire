@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
 type Tone = "slate" | "blue" | "green" | "amber" | "red" | "violet";
 
@@ -32,4 +33,15 @@ export function statusTone(status: string): Tone {
     default:
       return "slate";
   }
+}
+
+/** Locale key of an action status stored as "to do" / "in progress" / "done". */
+export function statusKey(status: string): string {
+  return `action.statuses.${status === "to do" ? "todo" : status.replace(" ", "_")}`;
+}
+
+/** An action status badge, labelled in the current language. */
+export function ActionStatusBadge({ status }: { status: string }) {
+  const { t } = useTranslation();
+  return <Badge tone={statusTone(status)}>{t(statusKey(status), { defaultValue: status })}</Badge>;
 }

@@ -1,4 +1,7 @@
 {
+  "meta": {
+    "name": "English"
+  },
   "app": {
     "title": "Sapphire CRM"
   },
@@ -10,7 +13,8 @@
     "projects": "Projects",
     "calendar": "Calendar",
     "settings": "Settings",
-    "guide": "User Guide"
+    "guide": "User Guide",
+    "language": "Language"
   },
   "common": {
     "add": "Add",
@@ -39,6 +43,15 @@
     "created_at": "Created",
     "updated_at": "Updated",
     "confirm_delete": "Delete this item? This action is irreversible."
+  },
+  "filters": {
+    "all_statuses": "All statuses",
+    "all_discussion_types": "All discussion types",
+    "all_sizes": "All sizes",
+    "all_priorities": "All priorities",
+    "all_sectors": "All sectors",
+    "all_tags": "All tags",
+    "all_circles": "All circles"
   },
   "tag": {
     "singular": "Tag",
@@ -182,7 +195,37 @@
     "mini_calendar": "Actions for the next 14 days"
   },
   "calendar": {
-    "today": "Today"
+    "today": "Today",
+    "weekdays": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    }
+  },
+  "editor": {
+    "heading1": "Heading 1",
+    "heading2": "Heading 2",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "strikethrough": "Strikethrough",
+    "link": "Link",
+    "bullet_list": "Bulleted list",
+    "numbered_list": "Numbered list",
+    "align_left": "Align left",
+    "center": "Center",
+    "align_right": "Align right",
+    "table": "Table",
+    "divider": "Divider",
+    "text_color": "Text color",
+    "undo": "Undo",
+    "redo": "Redo",
+    "link_prompt": "URL",
+    "placeholder": "Write here..."
   },
   "settings": {
     "title": "Settings",
@@ -272,5 +315,39 @@
     "auto_check": "Check for updates when Sapphire starts",
     "auto_check_hint": "Off by default. When enabled, Sapphire asks GitHub for the latest release version at startup. Nothing else is sent, and updates are never installed automatically.",
     "dismiss": "Dismiss"
+  },
+  "errors": {
+    "database": "Database error: {{detail}}",
+    "file": "File error: {{detail}}",
+    "data": "Data error: {{detail}}",
+    "csv": "CSV error: {{detail}}",
+    "db_lock": "The database is unavailable. Restart Sapphire.",
+    "insert_failed": "The record could not be saved.",
+    "not_found_after_update": "The record was not found after saving.",
+    "db_path_no_parent": "The database location has no parent folder.",
+    "no_backups": "No backups found.",
+    "no_readable_backup": "No readable backup found.",
+    "not_a_backup": "This file is not a Sapphire backup.",
+    "backup_not_found": "Backup file not found.",
+    "attachment_not_found": "Attachment file not found.",
+    "unknown_entity_type": "Unknown record type: {{detail}}",
+    "csv_open": "Cannot open the CSV file: {{detail}}",
+    "csv_record": "Unreadable CSV row: {{detail}}",
+    "linkedin_no_header": "No LinkedIn header row found (expected a \"First Name\" column).",
+    "company_own_parent": "A company can't be its own parent company.",
+    "migration_failed": "Database update {{number}} ({{label}}) failed: {{detail}}",
+    "db_already_exists": "A database already exists at {{path}}.",
+    "config_write": "Cannot save the settings file: {{detail}}",
+    "create_dir": "Cannot create the folder: {{detail}}",
+    "copy_database": "Cannot copy the database: {{detail}}",
+    "copy_attachment": "Cannot copy an attachment: {{detail}}",
+    "language_unknown": "Unknown language: {{code}}"
+  },
+  "startup": {
+    "cannot_open_db": "Sapphire can't open its database.\n\n{{path}}\n{{detail}}",
+    "use_default_location": "Use default location",
+    "restore_latest_backup": "Restore latest backup",
+    "quit": "Quit",
+    "recovery_failed": "Recovery failed:\n{{detail}}"
   }
 }

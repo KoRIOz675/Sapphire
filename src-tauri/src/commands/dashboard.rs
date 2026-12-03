@@ -16,7 +16,7 @@ pub fn dashboard_stats(state: State<'_, AppState>) -> AppResult<DashboardStats> 
     let conn = state
         .db
         .lock()
-        .map_err(|_| AppError::Other("db lock poisoned".into()))?;
+        .map_err(|_| AppError::Other(crate::i18n::tr("errors.db_lock")))?;
     compute_stats(&conn)
 }
 

@@ -8,7 +8,7 @@ import DataTable, { Column } from "../components/DataTable";
 import Modal from "../components/Modal";
 import ConfirmDialog from "../components/ConfirmDialog";
 import ActionForm from "../components/forms/ActionForm";
-import Badge, { statusTone } from "../components/Badge";
+import { ActionStatusBadge } from "../components/Badge";
 import KanbanBoard from "../components/kanban/KanbanBoard";
 import {
   useActionMutations,
@@ -133,7 +133,7 @@ export default function ActionList() {
     {
       key: "status",
       header: t("action.status"),
-      accessor: (a) => <Badge tone={statusTone(a.status)}>{a.status}</Badge>,
+      accessor: (a) => <ActionStatusBadge status={a.status} />,
       sortValue: (a) => a.status,
       className: "w-32",
     },
@@ -218,7 +218,7 @@ export default function ActionList() {
         value={statusFilter}
         onChange={(e) => setFilter("status", e.target.value)}
       >
-        <option value="">{t("common.all")} {t("action.status")}</option>
+        <option value="">{t("filters.all_statuses")}</option>
         <option value="to do">{t("action.statuses.todo")}</option>
         <option value="in progress">{t("action.statuses.in_progress")}</option>
         <option value="done">{t("action.statuses.done")}</option>
@@ -228,7 +228,7 @@ export default function ActionList() {
         value={typeFilter}
         onChange={(e) => setFilter("type", e.target.value)}
       >
-        <option value="">{t("common.all")} {t("action.discussion_type")}</option>
+        <option value="">{t("filters.all_discussion_types")}</option>
         {DISCUSSION_TYPES.map((d) => (
           <option key={d} value={d}>{discussionLabel(d)}</option>
         ))}

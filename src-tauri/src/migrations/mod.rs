@@ -62,8 +62,13 @@ pub fn run(conn: &Connection) -> AppResult<()> {
             Err(e) => {
                 conn.execute_batch(&format!("ROLLBACK TO \"{sp_name}\";"))?;
                 conn.execute_batch(&format!("RELEASE \"{sp_name}\";"))?;
-                return Err(crate::error::AppError::Other(format!(
-                    "Migration {migration_number} ({label}) failed: {e}"
+                return Err(crate::error::AppError::Other(crate::i18n::tr_args(
+                    "errors.migration_failed",
+                    &[
+                        ("number", &migration_number.to_string()),
+                        ("label", label),
+                        ("detail", &e.to_string()),
+                    ],
                 )));
             }
         }

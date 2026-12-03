@@ -9,11 +9,14 @@ export function dayKey(d: Date): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-const WEEKDAY_ABBR = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+export type WeekdayKey = "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun";
 
-/** Short weekday name ("Mon"…"Sun") of a Date's local calendar day. */
-export function weekdayAbbr(d: Date): string {
-  return WEEKDAY_ABBR[d.getDay()];
+/** Weekdays, Monday first. The names are `calendar.weekdays.<key>` in the locale files. */
+export const WEEKDAY_KEYS: WeekdayKey[] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+
+/** Weekday of a Date's local calendar day. */
+export function weekdayKey(d: Date): WeekdayKey {
+  return WEEKDAY_KEYS[(d.getDay() + 6) % 7];
 }
 
 /** Milliseconds from `now` to the next local midnight (DST-aware: not always 24h a day). */
