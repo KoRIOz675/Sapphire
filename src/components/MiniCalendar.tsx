@@ -3,11 +3,10 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
 
-import { actionDayKey, dayKey } from "../dates";
+import { actionDayKey, dayKey, weekdayAbbr } from "../dates";
 import { useActions } from "../hooks";
+import { useTodayKey } from "../hooks/useTodayKey";
 import type { Action } from "../types";
-
-const DAY_ABBR = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 function mondayIndex(d: Date): number {
   return (d.getDay() + 6) % 7;
@@ -16,18 +15,12 @@ function mondayIndex(d: Date): number {
 export default function MiniCalendar() {
   const { t } = useTranslation();
   const { data: actions = [] } = useActions();
+  const todayStr = useTodayKey();
 
   const days = useMemo(() => {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    return Array.from({ length: 14 }, (_, i) => {
-      const d = new Date(today);
-      d.setDate(today.getDate() + i);
-      return d;
-    });
-  }, []);
-
-  const todayStr = dayKey(new Date());
+    const [y, m, d] = todayStr.split("-").map(Number);
+    return Array.from({ length: 14 }, (_, i) => new Date(y, m - 1, d + i));
+  }, [todayStr]);
 
   const byDate = useMemo(() => {
     const map = new Map<string, Action[]>();
@@ -45,14 +38,6 @@ export default function MiniCalendar() {
       <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-sapphire-500">
         {t("dashboard.mini_calendar")}
       </h2>
-
-      <div className="mb-1 grid grid-cols-7 gap-1">
-        {DAY_ABBR.map((d) => (
-          <div key={d} className="text-center text-xs font-medium text-sapphire-400">
-            {d}
-          </div>
-        ))}
-      </div>
 
       <div className="grid grid-cols-7 gap-1">
         {days.map((day) => {
@@ -73,13 +58,18 @@ export default function MiniCalendar() {
                   : "border-sapphire-200 bg-white",
               )}
             >
-              <div
-                className={clsx(
-                  "mb-1 flex h-5 w-5 items-center justify-center rounded-full text-xs font-semibold",
-                  isToday ? "bg-sapphire-600 text-white" : "text-sapphire-700",
-                )}
-              >
-                {day.getDate()}
+              <div className="mb-1 flex items-center gap-1">
+                <span className="text-xs font-medium text-sapphire-400">
+                  {weekdayAbbr(day)}
+                </span>
+                <span
+                  className={clsx(
+                    "flex h-5 w-5 items-center justify-center rounded-full text-xs font-semibold",
+                    isToday ? "bg-sapphire-600 text-white" : "text-sapphire-700",
+                  )}
+                >
+                  {day.getDate()}
+                </span>
               </div>
 
               <div className="space-y-0.5">
