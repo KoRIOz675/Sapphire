@@ -2,8 +2,10 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import ForceGraph2D, { type ForceGraphMethods, type NodeObject } from "react-force-graph-2d";
+import { Minus, Plus } from "lucide-react";
 
 import type { GraphData, GraphLink, GraphNode } from "../../graph/buildGraph";
+import { carryPositions } from "../../graph/positions";
 import { labelColor, nodeColor, nodeRadius, PROJECT_COLOR } from "../../graph/style";
 
 type Node = NodeObject<GraphNode>;
@@ -11,6 +13,8 @@ type Node = NodeObject<GraphNode>;
 const DIM_ALPHA = 0.15;
 const CHARGE_STRENGTH = -40;
 const CHARGE_MAX_DISTANCE = 60;
+const ZOOM_STEP = 1.25;
+const ZOOM_MS = 150;
 const ROUTES = { person: "/people", company: "/company", project: "/projects" } as const;
 
 // The library replaces link ends with node objects once the simulation starts.
@@ -36,6 +40,17 @@ export default function GraphCanvas({ data }: { data: GraphData }) {
   const graphRef = useRef<ForceGraphMethods<Node>>(undefined);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+
+  // Nodes that stay visible after a filter change start where they were, so the map doesn't reshuffle.
+  // The library writes x/y onto the node objects it is given, so the last ones hold the current layout.
+  const lastNodesRef = useRef<Node[]>([]);
+  const graphData = useMemo(
+    () => ({ nodes: carryPositions(data.nodes, lastNodesRef.current), links: data.links }),
+    [data],
+  );
+  useEffect(() => {
+    lastNodesRef.current = graphData.nodes;
+  }, [graphData]);
 
   useEffect(() => {
     const el = wrapperRef.current;
@@ -113,13 +128,18 @@ export default function GraphCanvas({ data }: { data: GraphData }) {
     ctx.fill();
   };
 
-  // Arrow keys pan (Shift = faster), +/- zoom.
+  const zoomBy = (factor: number) => {
+    const fg = graphRef.current;
+    if (fg) fg.zoom(fg.zoom() * factor, ZOOM_MS);
+  };
+
+  // Arrow keys pan (Shift = faster), +/- zoom. Ctrl/Cmd/Alt combos are left to the app.
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const fg = graphRef.current;
-    if (!fg) return;
+    if (!fg || e.ctrlKey || e.metaKey || e.altKey) return;
     const zoom = fg.zoom();
-    if (e.key === "+" || e.key === "=") fg.zoom(zoom * 1.25, 150);
-    else if (e.key === "-") fg.zoom(zoom / 1.25, 150);
+    if (e.key === "+" || e.key === "=") zoomBy(ZOOM_STEP);
+    else if (e.key === "-") zoomBy(1 / ZOOM_STEP);
     else {
       const step = ((e.shiftKey ? 4 : 1) * 60) / zoom;
       const moves: Record<string, [number, number]> = {
@@ -131,7 +151,7 @@ export default function GraphCanvas({ data }: { data: GraphData }) {
       const move = moves[e.key];
       if (!move) return;
       const c = fg.centerAt();
-      fg.centerAt(c.x + move[0], c.y + move[1], 150);
+      fg.centerAt(c.x + move[0], c.y + move[1], ZOOM_MS);
     }
     e.preventDefault();
   };
@@ -141,14 +161,14 @@ export default function GraphCanvas({ data }: { data: GraphData }) {
       ref={wrapperRef}
       tabIndex={0}
       onKeyDown={onKeyDown}
-      className="absolute inset-0 outline-none"
+      className="absolute inset-0 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-sapphire-400 focus-visible:ring-inset"
     >
       {size.width > 0 && (
         <ForceGraph2D<GraphNode, GraphLink>
           ref={graphRef}
           width={size.width}
           height={size.height}
-          graphData={data}
+          graphData={graphData}
           nodeRelSize={1}
           nodeVal={(n) => nodeRadius(n) ** 2}
           nodeCanvasObject={drawNode}
@@ -160,6 +180,26 @@ export default function GraphCanvas({ data }: { data: GraphData }) {
           onNodeClick={(n) => navigate(`${ROUTES[n.kind]}/${n.entityId}`)}
         />
       )}
+      <div className="absolute right-3 bottom-3 flex flex-col overflow-hidden rounded-md border border-slate-200 bg-white/90 shadow-sm">
+        <button
+          type="button"
+          onClick={() => zoomBy(ZOOM_STEP)}
+          title={t("graph.zoom_in")}
+          aria-label={t("graph.zoom_in")}
+          className="p-1.5 text-slate-600 hover:bg-slate-100"
+        >
+          <Plus className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          onClick={() => zoomBy(1 / ZOOM_STEP)}
+          title={t("graph.zoom_out")}
+          aria-label={t("graph.zoom_out")}
+          className="border-t border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100"
+        >
+          <Minus className="h-4 w-4" />
+        </button>
+      </div>
     </div>
   );
 }

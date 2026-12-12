@@ -297,9 +297,15 @@
       "not_set": "non défini"
     },
     "filters": {
+      "project": "Projets",
+      "status": "Statut du projet",
+      "circle": "Cercle des personnes",
+      "priority": "Priorité entreprise",
       "all_projects": "Tous les projets",
       "hide_unlinked": "Masquer les éléments isolés"
     },
+    "zoom_in": "Zoom avant",
+    "zoom_out": "Zoom arrière",
     "empty_title": "Rien à afficher",
     "empty_desc": "Ajoutez des personnes, des entreprises ou des projets, ou assouplissez les filtres."
   },

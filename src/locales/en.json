@@ -297,9 +297,15 @@
       "not_set": "not set"
     },
     "filters": {
+      "project": "Projects",
+      "status": "Project status",
+      "circle": "Person circle",
+      "priority": "Company priority",
       "all_projects": "All projects",
       "hide_unlinked": "Hide unlinked"
     },
+    "zoom_in": "Zoom in",
+    "zoom_out": "Zoom out",
     "empty_title": "Nothing to show",
     "empty_desc": "Add people, companies or projects, or loosen the filters."
   },

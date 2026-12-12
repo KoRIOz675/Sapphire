@@ -17,9 +17,10 @@ const NO_PROJECTS: Project[] = [];
 
 export default function GraphView() {
   const { t } = useTranslation();
-  const { data: persons = NO_PERSONS } = usePersons();
-  const { data: companies = NO_COMPANIES } = useCompanies();
-  const { data: projects = NO_PROJECTS } = useProjects();
+  const { data: persons = NO_PERSONS, isLoading: loadingPersons } = usePersons();
+  const { data: companies = NO_COMPANIES, isLoading: loadingCompanies } = useCompanies();
+  const { data: projects = NO_PROJECTS, isLoading: loadingProjects } = useProjects();
+  const isLoading = loadingPersons || loadingCompanies || loadingProjects;
 
   // Filters reset on every visit, like the other pages.
   const [filters, setFilters] = useState(DEFAULT_GRAPH_FILTERS);
@@ -34,7 +35,9 @@ export default function GraphView() {
     <div className="flex h-full flex-col">
       <PageHeader title={t("graph.title")} />
       <GraphFiltersBar filters={filters} projects={projects} onChange={setFilters} />
-      {data.nodes.length === 0 ? (
+      {isLoading ? (
+        <p className="text-slate-500">{t("common.loading")}</p>
+      ) : data.nodes.length === 0 ? (
         <EmptyState title={t("graph.empty_title")} description={t("graph.empty_desc")} />
       ) : (
         <div className="relative min-h-0 flex-1 overflow-hidden rounded-lg border border-slate-200 bg-white">

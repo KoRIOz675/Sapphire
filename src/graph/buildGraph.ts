@@ -78,7 +78,7 @@ export function buildGraph(
       kind: "person" as const,
       entityId: p.id,
       label: personInitials(p.firstName, p.lastName),
-      name: `${p.firstName} ${p.lastName}`.trim(),
+      name: `${p.firstName} ${p.lastName}`.trim() || "?",
       level: p.circleOfRelation ?? null,
       active: true,
     })),
