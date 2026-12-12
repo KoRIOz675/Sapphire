@@ -284,7 +284,18 @@
     "use_default_location": "Use default location"
   },
   "graph": {
-    "title": "Network graph"
+    "title": "Network graph",
+    "kind": {
+      "person": "Person",
+      "company": "Company",
+      "project": "Project"
+    },
+    "legend": {
+      "people": "People — circle of relation",
+      "companies": "Companies — priority",
+      "projects": "Projects",
+      "not_set": "not set"
+    }
   },
   "guide": {
     "title": "User Guide",

@@ -1,13 +1,37 @@
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import PageHeader from "../components/PageHeader";
+import GraphCanvas from "../components/graph/GraphCanvas";
+import GraphLegend from "../components/graph/GraphLegend";
+import { buildGraph, DEFAULT_GRAPH_FILTERS } from "../graph/buildGraph";
+import { useCompanies, usePersons, useProjects } from "../hooks";
+import type { Company, Person, Project } from "../types";
+
+// Stable fallbacks so the graph isn't rebuilt (and its layout restarted) on every render while loading.
+const NO_PERSONS: Person[] = [];
+const NO_COMPANIES: Company[] = [];
+const NO_PROJECTS: Project[] = [];
 
 export default function GraphView() {
   const { t } = useTranslation();
+  const { data: persons = NO_PERSONS } = usePersons();
+  const { data: companies = NO_COMPANIES } = useCompanies();
+  const { data: projects = NO_PROJECTS } = useProjects();
+
+  // A fresh graph object on every input change: the library mutates what it is given.
+  const data = useMemo(
+    () => buildGraph(persons, companies, projects, DEFAULT_GRAPH_FILTERS),
+    [persons, companies, projects],
+  );
 
   return (
     <div className="flex h-full flex-col">
       <PageHeader title={t("graph.title")} />
+      <div className="relative min-h-0 flex-1 overflow-hidden rounded-lg border border-slate-200 bg-white">
+        <GraphCanvas data={data} />
+        <GraphLegend />
+      </div>
     </div>
   );
 }

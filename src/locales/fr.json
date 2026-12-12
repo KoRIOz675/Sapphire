@@ -284,7 +284,18 @@
     "use_default_location": "Utiliser l'emplacement par défaut"
   },
   "graph": {
-    "title": "Graphe du réseau"
+    "title": "Graphe du réseau",
+    "kind": {
+      "person": "Personne",
+      "company": "Entreprise",
+      "project": "Projet"
+    },
+    "legend": {
+      "people": "Personnes — cercle de relation",
+      "companies": "Entreprises — priorité",
+      "projects": "Projets",
+      "not_set": "non défini"
+    }
   },
   "guide": {
     "title": "Guide utilisateur",
