@@ -316,6 +316,8 @@
     "section_actions_desc": "Log every interaction: phone calls, emails, LinkedIn messages, meetings, etc. Actions are linked to one or more contacts and have a status (To do / In progress / Done). Use the Calendar view to see upcoming actions.",
     "section_projects": "Projects",
     "section_projects_desc": "Group your campaigns under projects, such as a job search, a sales prospecting effort, or a set of target clients. A project can be linked to one or more target companies.",
+    "section_graph": "Graph",
+    "section_graph_desc": "The Graph page draws your whole network as a map, to see how it fits together. It is a visual aid, not a ranking: where a node sits and how far apart nodes are mean nothing. Circles are people (initials) and companies (first 3 letters); squares are projects, with a dashed outline when inactive. Lines link a person to their current company and to their primary source, a company to its parent company, and a project to its companies. Colours follow the circle of relation and the priority (darker = closer or higher). Hover a node to highlight its links, click it to open its page. Filter by project, project status (hides the other projects with the companies and people that only belong to them), circle, priority, or hide items with no link. Filters reset each time you open the page.",
     "section_tags": "Tags",
     "section_tags_desc": "Tags can be applied to people and companies for quick filtering. Create tags with a custom color directly from the People or Company detail pages.",
     "section_dashboard": "Dashboard",
