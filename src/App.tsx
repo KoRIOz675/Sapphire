@@ -11,6 +11,7 @@ import ActionDetail from "./pages/ActionDetail";
 import ProjectList from "./pages/ProjectList";
 import ProjectDetail from "./pages/ProjectDetail";
 import CalendarView from "./pages/CalendarView";
+import GraphView from "./pages/GraphView";
 import Settings from "./pages/Settings";
 import Guide from "./pages/Guide";
 
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="projects/:id" element={<ProjectDetail />} />
 
         <Route path="calendar" element={<CalendarView />} />
+        <Route path="graph" element={<GraphView />} />
 
         <Route path="settings" element={<Settings />} />
         <Route path="guide" element={<Guide />} />

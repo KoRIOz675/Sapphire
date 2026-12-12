@@ -12,6 +12,7 @@
     "actions": "Actions",
     "projects": "Projects",
     "calendar": "Calendar",
+    "graph": "Graph",
     "settings": "Settings",
     "guide": "User Guide",
     "language": "Language"
@@ -281,6 +282,9 @@
     "linkedin_companies_created": "{{n}} companies created",
     "default_location": "Default location",
     "use_default_location": "Use default location"
+  },
+  "graph": {
+    "title": "Network graph"
   },
   "guide": {
     "title": "User Guide",

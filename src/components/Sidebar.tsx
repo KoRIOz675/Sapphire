@@ -8,6 +8,7 @@ import {
   ListChecks,
   FolderKanban,
   CalendarDays,
+  Network,
   Settings as SettingsIcon,
   BookOpen,
 } from "lucide-react";
@@ -30,6 +31,7 @@ export default function Sidebar({ searchSlot }: SidebarProps) {
     { to: "/actions", icon: ListChecks, label: t("nav.actions") },
     { to: "/projects", icon: FolderKanban, label: t("nav.projects") },
     { to: "/calendar", icon: CalendarDays, label: t("nav.calendar") },
+    { to: "/graph", icon: Network, label: t("nav.graph") },
     { to: "/guide", icon: BookOpen, label: t("nav.guide") },
   ];
 
