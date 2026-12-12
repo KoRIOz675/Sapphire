@@ -12,6 +12,7 @@
     "actions": "Actions",
     "projects": "Projets",
     "calendar": "Calendrier",
+    "graph": "Graphe",
     "settings": "Paramètres",
     "guide": "Guide utilisateur",
     "language": "Langue"
@@ -282,6 +283,32 @@
     "default_location": "Emplacement par défaut",
     "use_default_location": "Utiliser l'emplacement par défaut"
   },
+  "graph": {
+    "title": "Graphe du réseau",
+    "kind": {
+      "person": "Personne",
+      "company": "Entreprise",
+      "project": "Projet"
+    },
+    "legend": {
+      "people": "Personnes — cercle de relation",
+      "companies": "Entreprises — priorité",
+      "projects": "Projets",
+      "not_set": "non défini"
+    },
+    "filters": {
+      "project": "Projets",
+      "status": "Statut du projet",
+      "circle": "Cercle des personnes",
+      "priority": "Priorité entreprise",
+      "all_projects": "Tous les projets",
+      "hide_unlinked": "Masquer les éléments isolés"
+    },
+    "zoom_in": "Zoom avant",
+    "zoom_out": "Zoom arrière",
+    "empty_title": "Rien à afficher",
+    "empty_desc": "Ajoutez des personnes, des entreprises ou des projets, ou assouplissez les filtres."
+  },
   "guide": {
     "title": "Guide utilisateur",
     "intro": "Sapphire est un CRM de réseautage qui fonctionne en local et vous aide à gérer votre réseau professionnel : contacts, entreprises et chaque interaction. Toutes les données sont stockées sur votre appareil.",
@@ -295,6 +322,8 @@
     "section_actions_desc": "Enregistrez chaque interaction : appels, e-mails, messages LinkedIn, réunions, etc. Les actions sont liées à un ou plusieurs contacts et ont un statut (À faire / En cours / Terminée). Utilisez la vue Calendrier pour voir les actions à venir.",
     "section_projects": "Projets",
     "section_projects_desc": "Regroupez vos campagnes dans des projets, comme une recherche d'emploi, une démarche de prospection commerciale ou un ensemble de clients cibles. Un projet peut être lié à une ou plusieurs entreprises cibles.",
+    "section_graph": "Graphe",
+    "section_graph_desc": "La page Graphe dessine tout votre réseau sous forme de carte, pour voir comment il s'articule. C'est une aide visuelle, pas un classement : l'emplacement des nœuds et leur éloignement ne signifient rien. Les cercles sont les personnes (initiales) et les entreprises (3 premières lettres) ; les carrés sont les projets, avec un contour en pointillés lorsqu'ils sont inactifs. Les lignes relient une personne à son entreprise actuelle et à sa source principale, une entreprise à sa maison mère, et un projet à ses entreprises. Les couleurs suivent le cercle de relation et la priorité (plus foncé = plus proche ou plus prioritaire). Survolez un nœud pour mettre ses liens en évidence, cliquez pour ouvrir sa page. Filtrez par projet, par statut de projet (masque les autres projets avec les entreprises et personnes qui n'appartiennent qu'à eux), par cercle, par priorité, ou masquez les éléments isolés. Les filtres sont réinitialisés à chaque ouverture de la page.",
     "section_tags": "Tags",
     "section_tags_desc": "Les tags peuvent être appliqués aux personnes et aux entreprises pour un filtrage rapide. Créez des tags avec une couleur personnalisée directement depuis les pages de détail.",
     "section_dashboard": "Tableau de bord",
