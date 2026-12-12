@@ -137,8 +137,24 @@ export function buildGraph(
     ]);
   }
 
+  // The status filter hides a project's whole branch: its companies (unless they are also in a
+  // shown project) and their employees. Companies in no project, and their people, stay.
+  const statusHidden = new Set<string>();
+  if (filters.projectStatus) {
+    const shownProjects = new Map<string, boolean>(); // company id → in at least one shown project
+    for (const pr of projects) {
+      const shown = pr.status === filters.projectStatus;
+      for (const cid of pr.companyIds) shownProjects.set(cid, (shownProjects.get(cid) ?? false) || shown);
+    }
+    for (const [cid, inShown] of shownProjects) if (!inShown) statusHidden.add(nodeId("company", cid));
+    for (const p of persons)
+      if (p.currentCompanyId && statusHidden.has(nodeId("company", p.currentCompanyId)))
+        statusHidden.add(nodeId("person", p.id));
+  }
+
   const visible = nodes.filter((n) => {
     if (inProject && !inProject.has(n.id)) return false;
+    if (statusHidden.has(n.id)) return false;
     if (n.kind === "project" && filters.projectStatus && (n.active ? "Active" : "Inactive") !== filters.projectStatus)
       return false;
     if (n.kind === "person" && filters.circle && String(n.level) !== filters.circle) return false;

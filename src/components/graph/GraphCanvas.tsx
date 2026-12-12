@@ -9,6 +9,8 @@ import { labelColor, nodeColor, nodeRadius, PROJECT_COLOR } from "../../graph/st
 type Node = NodeObject<GraphNode>;
 
 const DIM_ALPHA = 0.15;
+const CHARGE_STRENGTH = -40;
+const CHARGE_MAX_DISTANCE = 60;
 const ROUTES = { person: "/people", company: "/company", project: "/projects" } as const;
 
 // The library replaces link ends with node objects once the simulation starts.
@@ -44,6 +46,16 @@ export default function GraphCanvas({ data }: { data: GraphData }) {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  // Repulsion only acts between nearby nodes, so separate groups don't push each other far apart.
+  const hasSize = size.width > 0;
+  useEffect(() => {
+    const charge = graphRef.current?.d3Force("charge") as
+      | { strength: (s: number) => { distanceMax: (d: number) => void } }
+      | undefined;
+    if (!charge) return;
+    charge.strength(CHARGE_STRENGTH).distanceMax(CHARGE_MAX_DISTANCE);
+  }, [hasSize, data]);
 
   const neighbours = useMemo(() => {
     const map = new Map<string, Set<string>>();

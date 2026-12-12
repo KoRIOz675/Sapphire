@@ -295,7 +295,13 @@
       "companies": "Entreprises — priorité",
       "projects": "Projets",
       "not_set": "non défini"
-    }
+    },
+    "filters": {
+      "all_projects": "Tous les projets",
+      "hide_unlinked": "Masquer les éléments isolés"
+    },
+    "empty_title": "Rien à afficher",
+    "empty_desc": "Ajoutez des personnes, des entreprises ou des projets, ou assouplissez les filtres."
   },
   "guide": {
     "title": "Guide utilisateur",

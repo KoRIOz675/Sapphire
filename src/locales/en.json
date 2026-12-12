@@ -295,7 +295,13 @@
       "companies": "Companies — priority",
       "projects": "Projects",
       "not_set": "not set"
-    }
+    },
+    "filters": {
+      "all_projects": "All projects",
+      "hide_unlinked": "Hide unlinked"
+    },
+    "empty_title": "Nothing to show",
+    "empty_desc": "Add people, companies or projects, or loosen the filters."
   },
   "guide": {
     "title": "User Guide",
